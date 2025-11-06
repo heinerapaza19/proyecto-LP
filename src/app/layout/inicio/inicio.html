@@ -1,0 +1,151 @@
+<!-- 🌐 Delivery Al Toque - Dashboard Cliente (estilo CoreUI sin BD) -->
+<div class="d-flex min-vh-100 bg-dark text-white">
+
+  <!-- 🔹 SIDEBAR -->
+  <aside class="sidebar sidebar-dark bg-dark border-end border-secondary p-3" style="width: 250px;">
+    <h5 class="text-warning text-center mb-4">
+      <i class="fa fa-motorcycle me-2"></i> Delivery Al Toque
+    </h5>
+    <ul class="nav flex-column">
+      <li class="nav-item mb-2">
+        <a routerLink="/inicio" class="nav-link text-white">
+          <i class="fa fa-home me-2 text-info"></i>Inicio
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/pedidos" class="nav-link text-white">
+          <i class="fa fa-receipt me-2 text-success"></i>Mis pedidos
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/productos" class="nav-link text-white">
+          <i class="fa fa-utensils me-2 text-warning"></i>Menú
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/carrito" class="nav-link text-white position-relative">
+          <i class="fa fa-shopping-cart me-2 text-danger"></i>Carrito
+          <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">
+            {{ carrito.length }}
+          </span>
+        </a>
+      </li>
+      <li class="nav-item mb-2">
+        <a routerLink="/perfil" class="nav-link text-white">
+          <i class="fa fa-user me-2 text-primary"></i>Mi perfil
+        </a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- 🔹 MAIN CONTENT -->
+  <div class="flex-grow-1 d-flex flex-column">
+    <!-- HEADER -->
+    <header class="bg-dark border-bottom border-secondary d-flex justify-content-between align-items-center p-3">
+      <h5 class="text-warning mb-0"><i class="fa fa-user-circle me-2"></i>Bienvenido, Cliente</h5>
+      <div class="text-secondary">
+        <i class="fa fa-bell me-3"></i>
+        <i class="fa fa-cog"></i>
+      </div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <main class="p-4 flex-grow-1 overflow-auto">
+      <h4 class="text-warning mb-4">📊 Resumen General</h4>
+
+      <!-- TARJETAS -->
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="card bg-primary text-white border-0 shadow-sm">
+            <div class="card-body">
+              <h6>Pedidos Entregados</h6>
+              <h3>42 <small>(+12.4%)</small></h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-info text-white border-0 shadow-sm">
+            <div class="card-body">
+              <h6>Gasto Total</h6>
+              <h3>S/ 820.50</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-warning text-dark border-0 shadow-sm">
+            <div class="card-body">
+              <h6>Pedidos Pendientes</h6>
+              <h3>5</h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card bg-danger text-white border-0 shadow-sm">
+            <div class="card-body">
+              <h6>Tiempo Promedio</h6>
+              <h3>19 min</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO -->
+      <div class="card bg-secondary border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h6 class="card-title text-warning mb-3">🚴 Entregas de los últimos 6 meses</h6>
+          <canvas id="clienteChart"></canvas>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS RECOMENDADOS -->
+      <h5 class="text-warning mb-3">🍔 Productos Recomendados</h5>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" *ngFor="let producto of productos">
+          <div class="card bg-dark border border-secondary h-100 shadow-sm">
+            <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre" />
+            <div class="card-body">
+              <h6 class="card-title">{{ producto.nombre }}</h6>
+              <button class="btn btn-outline-warning w-100">
+                <i class="fa fa-cart-plus me-1"></i> Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark border-top border-secondary text-center py-3">
+      <small class="text-secondary">© 2025 Delivery Al Toque — Heiner Apaza</small>
+    </footer>
+  </div>
+</div>
+
+<!-- 📊 SCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('clienteChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'],
+      datasets: [{
+        label: 'Soles Gastados',
+        data: [120, 160, 140, 190, 220, 180],
+        borderColor: '#ffc107',
+        backgroundColor: 'rgba(255,193,7,0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: {
+      scales: {
+        x: { ticks: { color: '#ccc' } },
+        y: { ticks: { color: '#ccc' } }
+      },
+      plugins: {
+        legend: { labels: { color: '#fff' } }
+      }
+    }
+  });
+</script>
